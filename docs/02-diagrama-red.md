@@ -1,53 +1,77 @@
 # 02-diagrama-red
 
 ## Objetivo
-Diseñar la red antes de instalar los servicios identificando el nodo Proxmox, el Servidor ASO y el cliente Linux
+
+Diseñar la red antes de instalar los servicios identificando el nodo Proxmox, el Servidor ASO y el cliente Linux.
 
 ## Procedimiento
 
+Se ha comprobado la configuración de red del ordenador anfitrión y del nodo Proxmox, verificando las direcciones IP, las interfaces y las rutas de red.
 
-
-|Elemento|Nombre|IP|Función|Recursos|
+| Elemento | Nombre | IP | Función | Recursos |
 |---|---|---|---|---|
-|Interfaz de red del host|eth0|10.112.7.80/26|Conecta el ordenador anfitrión a la red del centro.|Adaptador virtual de VirtualBox|
-|Gateway del host|gateway del host|10.112.7.65|Puerta de enlace para salir de la red local.|Servicio NAT de VirtualBox|
-|DNS del host|DNS del host|10.239.3.7, 10.239.3.8|Servidores DNS configurados para resolver nombres de dominio.|Servicio DNS de VirtualBox|
-|Interfaz de Docker|(docker0)|10.10.0.1/16|Red virtual utilizada por Docker. Actualmente aparece como DOWN.||
-|Interfaz local|(lo)|127.0.0.1/8|Comunicación interna del propio ordenador.|Interfaz de loopback del sistema; no necesita tarjeta de red física.|
-|Proxmox vmbr0 sobre adaptador 1 NAT||Pendiente|Salida de red del nodo Proxmox.|Tarjeta de red virtual 1 de VirtualBox y bridge de Proxmox.|
-|Gateway NAT de VirtualBox||10.0.2.2|Puerta de enlace NAT de VirtualBox, si se mantiene esa configuración.|Servicio NAT integrado en VirtualBox; no requiere una tarjeta de red adicional.|
-|DNS NAT de VirtualBox|DNS de virtualbox|10.0.2.3|DNS habitual de VirtualBox en modo NAT.||
-|Interfaz solo-anfitrión del host||Pendiente de comprobar|Permite la comunicación entre el ordenador anfitrión y el laboratorio.|Adaptador de red virtual de VirtualBox para comunicar el ordenador anfitrión con las máquinas virtuales.|
-|Proxmox vmbr1 sobre adaptador 2||Pendiente|Gestión del nodo y conexión con las máquinas invitadas, según el diseño.|Adaptador de red virtual 2 y bridge de proxmox|
-|Servidor ASO|(srv-aso)|192.168.56.20/24|Servidor Linux para las prácticas.|CPU, RAM, disco virtual y tarjeta de red virtual|
-|Cliente Linux|(cli-linux)|192.168.56.30/24|Cliente Linux para probar los servicios.|CPU, RAM, disco virtual y tarjeta de red virtual|
+| Interfaz de red del host | eth0 | 10.112.7.80/26 | Conecta el ordenador anfitrión a la red del centro. | Adaptador de red del ordenador anfitrión. |
+| Gateway del host | Gateway del host | 10.112.7.65 | Puerta de enlace para salir de la red local. | Red del centro. |
+| DNS del host | DNS del host | 10.239.3.7, 10.239.3.8 | Servidores DNS configurados para resolver nombres de dominio. | Configuración de red del centro. |
+| Interfaz de Docker | docker0 | 10.10.0.1/16 | Red virtual utilizada por Docker. Actualmente aparece como DOWN. | Interfaz virtual de Docker. |
+| Interfaz local | lo | 127.0.0.1/8 | Comunicación interna del propio ordenador. | Interfaz de loopback del sistema; no necesita tarjeta de red física. |
+| Interfaz solo-anfitrión del host | vboxnet0 | 192.168.56.1/24 | Permite la comunicación entre el ordenador anfitrión y las máquinas virtuales. | Adaptador de red virtual de VirtualBox. |
+| Proxmox vmbr0 | vmbr0 | 10.112.7.120/26 | Interfaz principal del nodo Proxmox, conectada a la red del centro. | Bridge de Proxmox asociado al adaptador de red de VirtualBox. |
+| Gateway de Proxmox | Gateway de vmbr0 | 10.112.7.65 | Puerta de enlace utilizada por Proxmox para acceder a otras redes. | Configuración de red del nodo. |
+| Proxmox vmbr1 | vmbr1 | Pendiente de comprobar | Interfaz adicional prevista para la comunicación con la red interna del laboratorio. | Segundo adaptador de red de VirtualBox y bridge de Proxmox. |
+| Servidor ASO | srv-aso | 192.168.56.20/24 | Servidor Linux para realizar las prácticas. | CPU, RAM, disco virtual y tarjeta de red virtual. |
+| Cliente Linux | cli-linux | 192.168.56.30/24 | Cliente Linux para probar los servicios del servidor. | CPU, RAM, disco virtual y tarjeta de red virtual. |
 
-Gateway y DNS:
-- Gateway de gestión: el que corresponda a la red física del centro. Debe consultarse antes de configurar Proxmox.
-- Gateway del laboratorio: si las VMs solo se comunican entre sí dentro de una red aislada, no necesitan gateway para esa comunicación. Para acceder a Internet necesitarían una salida configurada.
-- DNS: el servidor DNS autorizado para la red correspondiente. No se puede deducir únicamente de la configuración de VirtualBox.
-- VLAN: no es necesaria para un laboratorio sencillo; se puede usar una red virtual separada sin VLAN, si el diseño y la configuración lo permiten.
+### Gateway y DNS
 
- Puertos necesarios:
-|Puerto|Uso|Medida de seguridad|
-|TCP|8006|Interfaz web de Proxmox mediante HTTPS|Permitir solo a los equipos autorizados|
-|TCP|22|SSH,si se necesita administrar por terminal|Deshabilitar o restringir si no se utiliza|
-|TCP|80/443|Servicios web del servidor, si los exige la práctica|Permitir solo las conexiones necesarias|
+- **Gateway de gestión:** Proxmox utiliza la dirección 10.112.7.65 como puerta de enlace.
+- **Gateway del laboratorio:** las máquinas virtuales que se comuniquen únicamente dentro de una red aislada no necesitan gateway para comunicarse entre ellas. Para acceder a Internet necesitarán una salida configurada.
+- **DNS:** se utilizan los servidores DNS configurados en la red correspondiente.
+- **VLAN:** no es necesaria para este laboratorio, ya que se puede utilizar una red virtual separada sin necesidad de configurar VLAN.
 
+### Puertos necesarios
+
+| Puerto | Protocolo | Uso | Medida de seguridad |
+|---|---|---|---|
+| 8006 | TCP | Interfaz web de Proxmox mediante HTTPS. | Permitir únicamente el acceso a equipos autorizados. |
+| 22 | TCP | SSH para administrar Proxmox mediante terminal. | Restringir el acceso si no se necesita. |
+| 80/443 | TCP | Servicios web del servidor, si los exige la práctica. | Permitir únicamente las conexiones necesarias. |
 
 ## Comandos usados
 
 ```bash
+# Mostrar las interfaces de red y sus direcciones IP
+ip -br addr
 
+# Mostrar la tabla de rutas
+ip route
+
+# Comprobar la conectividad con Proxmox
+ping -c 4 10.112.7.120
+
+# Consultar los vecinos de red
+ip neigh show
 ```
 
 ## Evidencias
 
+- Captura de la configuración de red del ordenador anfitrión.
+- Captura de la configuración de red del nodo Proxmox.
+- Captura de la comprobación de conectividad mediante ping.
+- Captura del acceso al panel web de Proxmox.
 
 ## Incidencias
-Ninguna incidencia importante
 
-## Conclusion
-La red se ha planteado antes de instalar los servicios para identificar las conexiones necesarias y reducir el acceso innecesario al laboratorio.
+Durante la configuración se revisaron las conexiones de red del anfitrión y del nodo Proxmox.
 
-[Volver al indice](../README.md)
+Inicialmente se habían contemplado direcciones de una configuración NAT de VirtualBox, pero la configuración final de `vmbr0` utiliza la red del centro, con dirección IP 10.112.7.120/26 y gateway 10.112.7.65.
+
+Se comprobó que existe conectividad entre el ordenador anfitrión y Proxmox y que el panel web es accesible.
+
+## Conclusión
+
+La red se ha diseñado y comprobado antes de instalar los servicios para identificar las conexiones necesarias y reducir el acceso innecesario al laboratorio.
+
+El nodo Proxmox dispone de conectividad con la red del centro y con el ordenador anfitrión, permitiendo acceder correctamente a su interfaz web. La configuración de las máquinas virtuales se realizará en fases posteriores.
+
+[Volver al índice](../README.md)

@@ -1,32 +1,22 @@
-# Bitacora de sesiones
+# Bitácora de sesiones
 
-La bitacora es el registro cronologico del trabajo. Anade una entrada al final
-de cada sesion y conserva las anteriores. Escribe datos comprobables y enlaza
-las evidencias utiles; evita frases generales como "he trabajado en Proxmox".
+La bitácora es el registro cronológico del trabajo. Se añade una entrada al final de cada sesión y se conservan las anteriores. Se incluyen datos comprobables y enlaces a las evidencias útiles, evitando frases generales como "he trabajado en Proxmox".
 
-## Sesion 01 - 29/09/26
+## Sesión 01 - 29/09/26
 
-- Objetivo: iniciar GitHub y la documentacion Markdown.
-- Acciones realizadas: PENDIENTE: configuraciones, cambios o investigacion.
-- Decisiones y motivos: PENDIENTE: eleccion realizada y alternativas valoradas.
-- Pruebas y resultados: PENDIENTE: resultado esperado, comando o metodo y resultado obtenido.
-- Documentos o evidencias: [Ficha inicial](00-ficha-inicial.md).
-- Incidencias y solucion o estado pendiente: PENDIENTE.
-- Siguiente paso: PENDIENTE: accion concreta para la proxima sesion.
-
-Anadir una entrada con esta estructura en cada sesion. El historial de
-GitHub registra los commits; no hace falta incluir el hash del propio
-commit dentro de su entrada de bitacora.
-
-[Volver al indice](../README.md)
-
+- **Objetivo:** Iniciar GitHub y la documentación Markdown.
+- **Acciones realizadas:** Pendiente de completar con las configuraciones, cambios e investigaciones concretas de esta sesión.
+- **Decisiones y motivos:** Pendiente de completar.
+- **Pruebas y resultados:** Pendiente de completar con los comandos o métodos utilizados y los resultados obtenidos.
+- **Documentos o evidencias:** [Ficha inicial](00-ficha-inicial.md).
+- **Incidencias y solución o estado pendiente:** Pendiente de completar.
+- **Siguiente paso:** Continuar con la preparación del repositorio y la documentación inicial.
 
 ## Sesión 02 - 06/10/26
 
-Objetivo:Crear el repositorio individual del proyecto y preparar la documentación inicial antes de comenzar el inventario de hardware y la instalación de Proxmox.
+**Objetivo:** Crear el repositorio individual del proyecto y preparar la documentación inicial antes de comenzar el inventario de hardware y la instalación de Proxmox.
 
-
-Acciones realizadas:
+**Acciones realizadas:**
 - Se ha creado el repositorio individual en GitHub.
 - Se ha preparado la estructura inicial del proyecto.
 - Se han creado los documentos iniciales en formato Markdown.
@@ -35,85 +25,152 @@ Acciones realizadas:
 - Se ha preparado el archivo `.gitignore`.
 - Se ha revisado la estructura de carpetas y documentos.
 
-Pruebas y resultados:
+**Pruebas y resultados:**
+
 Se ha comprobado que el repositorio local contiene los documentos iniciales y que Git reconoce los archivos preparados para el primer commit.
 
-Queda pendiente comprobar la publicación del commit en GitHub y revisar que los enlaces del README funcionan correctamente.
+Quedaba pendiente comprobar la publicación del commit en GitHub y revisar que los enlaces del README funcionaban correctamente.
 
-Decisiones:
-Se utilizará Git y GitHub para mantener el historial de cambios y publicar la documentación del proyecto.
+**Decisiones:**
+- Se utilizará Git y GitHub para mantener el historial de cambios y publicar la documentación del proyecto.
+- La modalidad definitiva y los recursos concretos quedaron pendientes de confirmar.
 
-La modalidad definitiva y los recursos concretos quedan pendientes de confirmar.
+**Incidencias:**
 
-Incidencias:
 Durante esta primera fase no se han producido incidencias importantes.
 
-Siguiente paso:
+**Siguiente paso:**
+
 Completar la información pendiente, publicar el primer commit en GitHub y comenzar el inventario del hardware disponible para el proyecto.
 
 ## Sesión 03 - 13/10/26
 
-Objetivo:Hacer el inventario de hardware
+**Objetivo:** Realizar el inventario de hardware y estudiar la viabilidad de utilizar Proxmox en el equipo disponible.
 
-Acciones realizadas:
-- Se ha realizado el inventario inicial del ordenador como la CPU, la RAM, el Almacenamiento, la Red y la plataforma
-- Se ha comprobado si es posible instalar proxmox en el equipo
-- Se ha comrpobado que limitaciones tendría el equipo
-- Se ha calculado el reparto de recursos de la Ram y el disco
-- Se ha comprobado que componentes eran mas críticos para el servidor
+**Acciones realizadas:**
+- Se ha realizado el inventario inicial del ordenador, incluyendo CPU, memoria RAM, almacenamiento y red.
+- Se ha comprobado si el equipo cumple los requisitos necesarios para utilizar Proxmox.
+- Se han estudiado las limitaciones de hardware que podrían afectar al rendimiento.
+- Se ha calculado un posible reparto de los recursos de RAM y almacenamiento.
+- Se han identificado los componentes más importantes para el funcionamiento del servidor.
 
-Pruebas y resultados:
-Se ha comprobado que en principio si se podría usar proxmox en ese dispositivo pero teniendo en cuenta tambien los limitantes del equipo
+**Pruebas y resultados:**
 
-Decisiones:
-No se utilizara proxmox en ese dispositivo debido a la falta de material por lo que se usara una maquina virtual
+Se ha comprobado que el equipo permite plantear una instalación de Proxmox, aunque sus recursos son limitados y sería necesario controlar el número de máquinas virtuales y los recursos asignados.
 
-Incidencias:
-No han habido incidencias importantes en esta fase.
+**Decisiones:**
+
+Se ha decidido utilizar una máquina virtual en VirtualBox para instalar Proxmox, en lugar de realizar una instalación directamente sobre el equipo físico.
+
+**Incidencias:**
+
+No se han producido incidencias importantes durante esta fase.
+
+**Siguiente paso:**
+
+Diseñar la estructura de red del laboratorio antes de comenzar la instalación de los servicios.
 
 ## Sesión 04 - 20/10/26
 
-Objetivo:Diseñar la red antes de instalar los servicios identificando el nodo Proxmox, el Servidor ASO y el cliente Linux
+**Objetivo:** Diseñar la red antes de instalar los servicios, identificando el nodo Proxmox, el servidor ASO y el cliente Linux.
 
-Acciones realizadas:
-- Se ha establecido los adaptadores
-- La red se ha planteado antes de instalar los servicios para identificar las conexiones necesarias y reducir el acceso innecesario al laboratorio.
+**Acciones realizadas:**
+- Se ha planteado la estructura de red del laboratorio.
+- Se han identificado los equipos que formarán parte del entorno: Proxmox, servidor ASO y cliente Linux.
+- Se ha estudiado la función de los adaptadores de red necesarios.
+- Se ha preparado un esquema de las conexiones para facilitar la configuración posterior.
 
-Incidencias:
-Sin incidencias importantes
+**Decisiones:**
 
+Se ha decidido diseñar la red antes de crear las máquinas virtuales para tener clara la comunicación entre los equipos y separar la red de gestión de la red interna del laboratorio.
+
+**Incidencias:**
+
+Sin incidencias importantes.
+
+**Siguiente paso:**
+
+Configurar VirtualBox e instalar Proxmox utilizando la estructura de red planteada.
 
 ## Sesión 05 - 27/10/26
 
-Objetivo: instalar proxmox en un entorno virtual(VirtualBox) siguiendo las notas y anotaciones de anteriores sesiones para instalarlo de la mejor manera
+**Objetivo:** Instalar Proxmox en un entorno virtual mediante VirtualBox, siguiendo las decisiones y anotaciones de las sesiones anteriores.
 
-Acciones realizadas:
-- Se ha configurado Proxmox con los ajustes ya establecidos de memoria, pantalla y demas parametros
-- Se ha montado en el disco virtual creado para la practica
-- Se ha terminado la instalación de Proxmox
-- Se ha instalado correctamente proxmox
+**Acciones realizadas:**
+- Se ha configurado la máquina virtual de Proxmox con los ajustes previstos de memoria, pantalla, procesador y almacenamiento.
+- Se ha montado la imagen ISO de Proxmox en la máquina virtual.
+- Se ha iniciado el instalador y se han configurado los parámetros necesarios.
+- Se ha completado la instalación de Proxmox VE.
 
-Pruebas y resultados:
-se ha instalado proxmox correctamente y funciona bien
+**Pruebas y resultados:**
 
+Se ha instalado Proxmox correctamente y se ha conseguido iniciar el sistema después de finalizar la instalación.
 
-Incidencias:
-la unica incidencia ha sido que la pantalla se ponia en negro por no establecer bien los ajustes pero al solucionarlo se ha solucionado
+**Incidencias:**
+
+Durante el proceso apareció una pantalla negra al iniciar el instalador. Se revisó la configuración de VirtualBox y se corrigió el tipo de sistema operativo de la máquina virtual, seleccionando Linux. Después del cambio, el instalador pudo mostrarse correctamente.
+
+**Siguiente paso:**
+
+Acceder a la interfaz web de Proxmox y comenzar la configuración base del nodo.
 
 ## Sesión 06 - 10/11/26
 
-objetivo: arreglar la máquina virtual con los nuevos ajustes y seguir con el apartado  de la configuración base del nodo
+**Objetivo:** Revisar y ajustar la máquina virtual con los nuevos recursos asignados y continuar con la configuración base del nodo Proxmox.
 
-Acciones realizadas:
-- Se ha configurado la misma máquina virtual con los nuevos ajustes para su correcto funcionamiento
-- Se ha accedido a storage en la interfaz web de Proxmox para revisar los almacenamientos disponibles, anotando para que es cada uno, el contenido que admite y cuanto espacio queda.
-- Se ha contrastado desde la consola con pvsem status y df -h
-- Se ha relacionado las interfaces con el diseño propuesto
-- Se ha comprobado que usuarios pueden administrar el nodo
-- Se ha ajustado el reparto de recursos
+**Acciones realizadas:**
+- Se han revisado y actualizado los ajustes de la máquina virtual en VirtualBox.
+- Se ha accedido al apartado Storage de la interfaz web de Proxmox para revisar los almacenamientos disponibles.
+- Se ha consultado la función de los almacenamientos, el contenido que admiten y el espacio disponible.
+- Se ha contrastado la información desde la consola mediante los comandos `pvesm status` y `df -h`.
+- Se han revisado las interfaces de red y su relación con el diseño propuesto.
+- Se ha comprobado qué usuarios tienen permisos para administrar el nodo.
+- Se ha revisado el reparto de recursos asignados a la máquina virtual.
 
-Pruebas y resultados:
-Se ha configurado de forma correcta la maquina virtual con los nuevos ajustes y se ha realizado la configuración basde del nodo
+**Pruebas y resultados:**
 
-Incidencias:
-No hay incidencias destacables, todo correcto
+Se ha conseguido acceder a la interfaz web y a la consola del nodo. Se han identificado los almacenamientos `local` y `local-lvm` y se ha avanzado en la revisión de la configuración base.
+
+**Incidencias:**
+
+No se han registrado incidencias importantes durante esta sesión.
+
+**Siguiente paso:**
+
+Completar la revisión de la configuración de red y actualizar la documentación con los valores definitivos comprobados.
+
+## Sesión 07 - 17/11/26
+
+**Objetivo:** Comprobar los datos actuales del entorno Proxmox y actualizar la documentación Markdown del proyecto para que coincida con la configuración real.
+
+**Acciones realizadas:**
+- Se ha revisado la configuración de red del equipo anfitrión mediante `ip -br addr` e `ip route`.
+- Se ha identificado la interfaz `eth0` del anfitrión con la dirección `10.112.7.80/26`.
+- Se ha comprobado que la interfaz `vboxnet0` del anfitrión utiliza la dirección `192.168.56.1/24`.
+- Se ha comprobado la conectividad entre el anfitrión y Proxmox mediante `ping`.
+- Se ha verificado el acceso al panel web de Proxmox mediante `https://10.112.7.120:8006`.
+- Se ha confirmado la dirección de gestión del nodo Proxmox: `10.112.7.120/26`, con puerta de enlace `10.112.7.65`.
+- Se han revisado los recursos asignados a la máquina virtual: 3 vCPU, aproximadamente 6,3 GiB de RAM y 62 GB de disco virtual.
+- Se han revisado los almacenamientos `local` y `local-lvm`.
+- Se ha comprobado la información del almacenamiento LVM-Thin, identificando el volumen `data` del grupo `pve`, con un tamaño de 21,13 GB.
+- Se han actualizado la ficha inicial, el diagrama de red y la documentación de instalación y configuración base.
+- Se ha revisado el inventario de hardware para diferenciar los recursos físicos del equipo anfitrión de los recursos asignados a Proxmox.
+
+**Pruebas y resultados:**
+
+Las pruebas de conectividad han sido satisfactorias: el anfitrión responde correctamente al nodo Proxmox y permite acceder a su interfaz web.
+
+Se ha confirmado que `vmbr0` utiliza la dirección `10.112.7.120/26` y que la puerta de enlace configurada es `10.112.7.65`.
+
+También se han identificado los almacenamientos disponibles y se ha actualizado la documentación con los datos comprobados.
+
+**Decisiones:**
+- Se utilizarán los valores de red comprobados para mantener actualizados los documentos del proyecto.
+- Se diferenciarán los recursos físicos del anfitrión de los recursos asignados a la máquina virtual de Proxmox.
+- Se mantendrán como pendientes los datos de red y configuración que todavía no se hayan comprobado.
+
+**Incidencias:**
+
+No se han registrado incidencias nuevas que impidan acceder al nodo o a su interfaz web.
+
+[Volver al índice](../README.md)

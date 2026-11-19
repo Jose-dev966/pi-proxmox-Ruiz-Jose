@@ -148,10 +148,7 @@ Para el laboratorio se plantea realizar un reparto de recursos entre las máquin
 | cli-linux | por asignar | por asignar | por asignar | Realizar pruebas y conectarse a los servicios |
 | Plantillas, ISO, copias y margen | - | - | espacio restante | Guardar archivos y disponer de espacio adicional |
 
-No se pretende utilizar todos los recursos disponibles, ya que es necesario conservar un margen para el funcionamiento del nodo.
-
-Además, al trabajar con VirtualBox, hay que tener en cuenta que el equipo anfitrión también necesita recursos para funcionar correctamente.
-
 ## 6. Incidencias y conclusiones
+No ha habido ninguna incidencia remarcable
 
 [Volver al indice](../README.md)

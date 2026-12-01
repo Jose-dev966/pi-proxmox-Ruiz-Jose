@@ -49,6 +49,20 @@
 
 ### Evidencias varias
 ![almacenamientoweb](capturas-o-salidas/04-0.1.png)
+![adaptador1](capturas-o-salidas/04-06-adaptador1.png)
+![adaptador2](capturas-o-salidas/04-07-adaptador2.png)
+![DNS](capturas-o-salidas/04-08-DNS.png)
+![enterprise](capturas-o-salidas/04-09-enterprise)
+![enterprise2](capturas-o-salidas/04-09-enterprise2)
+![](capturas-o-salidas/04-10-.png)
+![](capturas-o-salidas/04-11.png)
+![](capturas-o-salidas/04-12.png)
+![](capturas-o-salidas/04-13.png)
+![](capturas-o-salidas/04-14.png)
+![](capturas-o-salidas/04-15.png)
+![](capturas-o-salidas/04-16.png)
+![](capturas-o-salidas/04-17.png)
+![](capturas-o-salidas/04-18.png)
 
 # Proyecto de infraestructura con Proxmox
 

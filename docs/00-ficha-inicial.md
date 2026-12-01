@@ -21,7 +21,7 @@ Los recursos corresponden a la máquina virtual de Proxmox creada en VirtualBox.
 | Procesadores asignados a Proxmox | 3 vCPU |
 | Memoria RAM asignada | Aproximadamente 6,3 GiB |
 | Disco virtual asignado | 62 GB |
-| Adaptadores de red | Pendiente de verificar la configuración completa en VirtualBox |
+| Adaptadores de red | Dos adaptadores de red virtuales, conectados a los puentes vmbr0 y vmbr1 |
 
 ## 3. Configuración inicial de Proxmox
 
@@ -43,8 +43,10 @@ La configuración de red se documenta de forma detallada en `docs/02-diagrama-re
 | Red de gestión | 10.112.7.64/26 |
 | Interfaz de gestión | vmbr0 |
 | Puente principal de Proxmox | vmbr0 |
-| Red interna de laboratorio | Pendiente de configurar |
+| Red interna de laboratorio | 192.168.56.0/24 |
+| Interfaz de red interna | vmbr1 |
 | Dirección IP del nodo | 10.112.7.120/26 |
+| Dirección IP interna del nodo | 192.168.56.10/24 |
 | Puerta de enlace | 10.112.7.65 |
 | Servidor DNS | Pendiente de confirmar |
 
@@ -52,6 +54,10 @@ La configuración de red se documenta de forma detallada en `docs/02-diagrama-re
 - El equipo anfitrión puede comunicarse con Proxmox mediante `ping`.
 - Se puede acceder al panel web de administración mediante `https://10.112.7.120:8006`.
 - La interfaz `vmbr0` está configurada con la dirección IP de gestión indicada.
+- La interfaz `vmbr1` está configurada con la dirección IP `192.168.56.10/24`.
+- Se ha comprobado que `nic0` está conectada a `vmbr0` y `nic1` a `vmbr1`.
+- Las dos interfaces físicas virtuales aparecen en estado `UP`.
+- La tabla de rutas contiene las rutas correspondientes a ambas redes.
 
 ## 5. Riesgos y dudas iniciales
 
@@ -65,11 +71,15 @@ La configuración de red se documenta de forma detallada en `docs/02-diagrama-re
 
 ## 6. Observaciones
 
-Esta ficha recoge la planificación inicial del proyecto y los datos que se han podido comprobar durante la instalación y configuración inicial de Proxmox.
+Esta ficha recoge la planificación inicial del proyecto y los datos que se han podido comprobar durante la instalación y configuración de Proxmox.
 
-La máquina virtual de Proxmox ya está instalada y el panel web es accesible desde el equipo anfitrión. También se ha comprobado la conectividad con la dirección IP de gestión.
+La máquina virtual de Proxmox ya está instalada y el panel web es accesible desde el equipo anfitrión. También se ha comprobado la conectividad mediante `ping`.
 
-Quedan pendientes la configuración de la red interna del laboratorio, la comprobación completa de los adaptadores de red y la creación de las máquinas virtuales previstas.
+Actualmente, Proxmox dispone de dos puentes de red configurados: `vmbr0`, destinado a la red de gestión, y `vmbr1`, destinado a la red interna del laboratorio.
+
+Se ha comprobado que ambos puentes están activos y que las interfaces `nic0` y `nic1` están conectadas correctamente a sus respectivos puentes.
+
+Queda pendiente contrastar la configuración actual con el diseño de red previsto en el proyecto, confirmar la configuración de los adaptadores en VirtualBox y crear las máquinas virtuales previstas.
 
 Los cambios importantes y las decisiones tomadas se registrarán en la bitácora de sesiones y se trasladarán posteriormente a la memoria técnica.
 

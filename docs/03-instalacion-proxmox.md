@@ -122,33 +122,25 @@ Se ha revisado el apartado **Datacenter → Storage** y se han utilizado los com
 
 El nodo dispone de dos almacenamientos principales:
 
-**local:** almacenamiento de tipo directorio (dir), con aproximadamente 26,4 GB de capacidad total y 20,7 GB disponibles. Se utiliza para guardar archivos como imágenes ISO, plantillas y copias de seguridad, según los contenidos habilitados.
+**local:** almacenamiento de tipo directorio (dir), con aproximadamente 25,2 GiB de capacidad total y 17 GiB disponibles. Se utiliza para guardar archivos como imágenes ISO, plantillas y copias de seguridad, según los contenidos habilitados.
 
-**local-lvm:** almacenamiento de tipo LVM-Thin (lvmthin), destinado principalmente a los discos de las máquinas virtuales y contenedores.
+**local-lvm:** almacenamiento de tipo LVM-Thin (lvmthin), destinado principalmente a los discos de las máquinas virtuales y contenedores. Dispone de aproximadamente 19,8 GiB de capacidad disponible.
 
 Ambos almacenamientos aparecen habilitados en Datacenter → Storage.
 
-También se ha revisado el almacenamiento LVM-Thin, denominado `data`, perteneciente al grupo de volúmenes `pve`.
+El almacenamiento LVM-Thin se encuentra dentro del grupo de volúmenes `pve` y utiliza el volumen de datos `data`.
 
-Los datos comprobados son:
-
-- Tamaño del volumen: 21,13 GB.
-- Espacio utilizado: 0 B.
-- Tamaño de los metadatos: 1,07 GB.
-- Metadatos utilizados: 16,97 MB.
-- Porcentaje de uso: 0 %.
-
-También se ha comprobado el espacio de la partición principal mediante `df -h`. Esta dispone de aproximadamente 26 GB, de los cuales 4,2 GB están ocupados y 20 GB permanecen disponibles.
+También se ha comprobado el espacio de la partición principal mediante `df -h`, así como el estado de los almacenamientos mediante `pvesm status`.
 
 ![almacenamiento](../evidencias/capturas-o-salidas/04-01-almacenamiento.png)
 
 Por último, se han ejecutado `free -h` y `lsblk` para revisar la memoria RAM y la distribución de los discos.
 
-El nodo dispone de aproximadamente 6,3 GiB de RAM y actualmente tiene unos 4,8 GiB disponibles.
+El nodo dispone de aproximadamente 6,3 GiB de RAM y, en el momento de la comprobación, tenía unos 4,9 GiB disponibles.
 
 ![memoria](../evidencias/capturas-o-salidas/04-03-memoria-ram.png)
 
-En conclusión, el nodo dispone de almacenamiento y memoria disponibles para continuar con la configuración del laboratorio.
+En conclusión, el nodo dispone de almacenamiento y memoria disponibles para continuar con la configuración del laboratorio, aunque será necesario controlar los recursos al crear las máquinas virtuales.
 
 ## 2. Revisión de interfaces de red
 
@@ -158,9 +150,11 @@ La interfaz principal de gestión es `vmbr0`, que tiene configurada la direcció
 
 La puerta de enlace predeterminada es **10.112.7.65**.
 
-También se observa que la interfaz `nic1` aparece como DOWN, mientras que `vmbr0` se encuentra activa (UP).
+También se ha configurado una segunda interfaz, `vmbr1`, con la dirección IP **192.168.56.10/24**, destinada a la comunicación interna del laboratorio.
 
-La configuración permite identificar la interfaz utilizada para la comunicación y administración del nodo.
+Las interfaces físicas virtuales `nic0` y `nic1` aparecen activas (UP), y están asociadas respectivamente a los puentes `vmbr0` y `vmbr1`.
+
+La configuración permite disponer de una interfaz para la gestión del nodo y otra para la futura red interna de las máquinas virtuales.
 
 Además, se ha comprobado desde el ordenador anfitrión que existe conectividad con Proxmox mediante `ping` y que es posible acceder a su interfaz web utilizando HTTPS a través del puerto 8006.
 
@@ -186,6 +180,8 @@ Se ha utilizado el comando `lsblk` para identificar los discos disponibles y su 
 
 Esta comprobación permite conocer los dispositivos de almacenamiento y las particiones utilizadas por Proxmox.
 
+El nodo dispone de un disco virtual de aproximadamente 62 GB, utilizado para instalar el sistema y configurar sus almacenamientos.
+
 ![discos](../evidencias/capturas-o-salidas/04-04-discos.png)
 
 ## 5. Reparto de recursos
@@ -207,14 +203,18 @@ Para el laboratorio se plantea realizar un reparto de recursos entre las máquin
 | cli-linux | Por asignar | Por asignar | Por asignar | Realizar pruebas y conectarse a los servicios. |
 | Plantillas, ISO, copias y margen | - | - | Espacio restante | Guardar archivos y disponer de espacio adicional. |
 
+La asignación definitiva de recursos a las máquinas virtuales queda pendiente de comprobar la capacidad disponible y las necesidades de los servicios que se instalarán.
+
 ## 6. Incidencias y conclusiones
 
-No se han producido incidencias importantes durante la revisión de la configuración base del nodo.
+Durante la configuración inicial se detectaron aspectos de la red que necesitaban revisión, especialmente la segunda interfaz de red del nodo.
 
-Se ha comprobado que los almacenamientos están habilitados, que la interfaz de red principal funciona correctamente y que el usuario administrador dispone de acceso al sistema.
+Tras realizar los cambios correspondientes, se ha comprobado que los puentes `vmbr0` y `vmbr1` están configurados y que las interfaces `nic0` y `nic1` aparecen activas.
 
-También se ha verificado la conectividad entre el ordenador anfitrión y Proxmox, así como el acceso a la interfaz web.
+También se ha comprobado que los almacenamientos están habilitados, que la interfaz de gestión funciona correctamente y que el usuario administrador dispone de acceso al sistema.
 
-El nodo se encuentra preparado para continuar con las siguientes fases del proyecto, que incluirán la configuración de las máquinas virtuales y la instalación de los sistemas operativos.
+Se ha verificado la conectividad entre el ordenador anfitrión y Proxmox, así como el acceso a la interfaz web.
+
+El nodo se encuentra preparado para continuar con las siguientes fases del proyecto, que incluirán la creación y configuración de las máquinas virtuales y la instalación de sus sistemas operativos.
 
 [Volver al índice](../README.md)

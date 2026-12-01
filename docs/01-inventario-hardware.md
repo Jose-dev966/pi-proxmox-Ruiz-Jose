@@ -13,7 +13,7 @@
 | CPU | Intel Pentium G4560 a 3,50 GHz, 2 núcleos y 4 hilos. | Intel confirma estas características y la compatibilidad con Intel VT-x. Ficha oficial de Intel. | Es un procesador antiguo y tiene pocos núcleos físicos. | Permite ejecutar tareas de virtualización básicas, aunque limita la cantidad de máquinas y procesos exigentes simultáneos. |
 | RAM | 8 GB de RAM DDR4 a 2400 MHz, según las anotaciones tomadas del equipo. | Proxmox recomienda disponer de memoria adicional para las máquinas virtuales y contenedores, aparte de la necesaria para el sistema. Requisitos oficiales de Proxmox. | 8 GB es una cantidad limitada para ejecutar varias máquinas simultáneamente. | Será necesario controlar el consumo de memoria y utilizar sistemas operativos ligeros. |
 | Almacenamiento | Unidad identificada en las notas como /dev/sda, con aproximadamente 465,8 GB visibles. El modelo parece ser Toshiba DT01ACA050, pendiente de confirmar. | Documentación oficial de Toshiba. El modelo DT01ACA050 corresponde a una unidad de 500 GB. | La capacidad visible no equivale necesariamente al espacio libre. Si se confirma que es un HDD, será más lento que un SSD. | Es necesario comprobar el modelo y el estado de la unidad antes de valorar su rendimiento. |
-| Red | Tarjeta Realtek RTL8111/8168/8411 PCI Express Gigabit Ethernet. En las anotaciones, eth0 aparecía como DOWN. | La documentación de Proxmox contempla una interfaz de red para la gestión y la conectividad del nodo. | La interfaz aparecía desactivada en el sistema observado. Debe comprobarse su funcionamiento después de instalar Proxmox. | La conexión de red es necesaria para administrar el nodo y comunicar las máquinas virtuales. |
+| Red | Tarjeta Realtek RTL8111/8168/8411 PCI Express Gigabit Ethernet. En las anotaciones iniciales, eth0 aparecía como DOWN. | La documentación de Proxmox contempla una interfaz de red para la gestión y la conectividad del nodo. | La interfaz aparecía desactivada en el sistema observado inicialmente. Posteriormente se ha comprobado la conectividad del nodo. | La conexión de red es necesaria para administrar el nodo y comunicar las máquinas virtuales. |
 | Plataforma | Arquitectura x86-64. En las notas aparece el kernel Linux 6.5.0-15-generic. | La ficha de Intel confirma que el procesador admite Intel 64 y VT-x. | No se ha confirmado el modelo de la placa base, la versión de BIOS/UEFI ni que la virtualización esté activada en el firmware. | Es necesario comprobar la compatibilidad de la plataforma y la disponibilidad de virtualización por hardware. |
 
 ## 1. ¿Puedo instalar Proxmox en este equipo?
@@ -42,7 +42,7 @@ Se plantea utilizar un servidor `srv-aso` y un cliente `cli-linux`.
 
 El ordenador físico dispone de 2 núcleos físicos, 4 hilos y 8 GB de RAM según el inventario inicial. Por otra parte, a la máquina virtual de Proxmox se le han asignado 3 vCPU, aproximadamente 6,3 GiB de RAM y un disco virtual de 62 GB.
 
-Estos recursos permiten plantear un laboratorio pequeño, pero será necesario utilizar máquinas virtuales ligeras y evitar ejecutar demasiadas tareas al mismo tiempo.
+En la comprobación realizada, Proxmox dispone de aproximadamente 4,9 GiB de memoria disponible. Esto permite plantear inicialmente un laboratorio pequeño, pero será necesario controlar el consumo de memoria y evitar ejecutar demasiadas tareas al mismo tiempo.
 
 La viabilidad definitiva dependerá del consumo real de memoria, del espacio disponible en el almacenamiento y del rendimiento de la virtualización anidada.
 
@@ -72,12 +72,16 @@ El ordenador anfitrión dispone de las características recogidas en el inventar
 |---|---|
 | CPU | 3 vCPU |
 | RAM | Aproximadamente 6,3 GiB |
+| RAM disponible en la comprobación | Aproximadamente 4,9 GiB |
 | Disco virtual | 62 GB |
 | Almacenamiento local | local y local-lvm |
-| Red principal | vmbr0: 10.112.7.120/26 |
+| Red de gestión | vmbr0: 10.112.7.120/26 |
+| Red interna | vmbr1: 192.168.56.10/24 |
 | Gateway | 10.112.7.65 |
 
 La interfaz principal de Proxmox se encuentra operativa y se ha comprobado el acceso desde el ordenador anfitrión.
+
+También se ha comprobado que las dos interfaces de red están conectadas a sus respectivos puentes.
 
 ### Reparto de recursos
 
@@ -102,7 +106,9 @@ Para planificar el laboratorio se plantea inicialmente el siguiente reparto:
 
 Estas cantidades son orientativas y deberán ajustarse según el consumo real del nodo y los sistemas operativos instalados.
 
-Es importante tener en cuenta que la memoria asignada a Proxmox no equivale a memoria libre para las máquinas virtuales. También hay que considerar el consumo del sistema anfitrión y de VirtualBox.
+En la comprobación realizada, el nodo dispone de aproximadamente 4,9 GiB de memoria disponible. Sin embargo, también hay que considerar el consumo del sistema anfitrión y de VirtualBox.
+
+La memoria disponible en un momento determinado no garantiza que todas las máquinas puedan funcionar correctamente de forma simultánea.
 
 ### Cálculo orientativo de disco
 
@@ -110,12 +116,11 @@ El disco virtual asignado a Proxmox tiene un tamaño de 62 GB.
 
 Durante la revisión de almacenamiento se han observado los siguientes datos:
 
-- `local`: almacenamiento de tipo directorio.
-- `local-lvm`: almacenamiento de tipo LVM-Thin.
-- Volumen `data`: aproximadamente 21,13 GB.
-- Metadatos de LVM-Thin: aproximadamente 1,07 GB.
+- `local`: almacenamiento de tipo directorio, con aproximadamente 25,2 GiB de capacidad total y 17 GiB disponibles.
+- `local-lvm`: almacenamiento de tipo LVM-Thin, con aproximadamente 19,8 GiB disponibles.
+- Ambos almacenamientos aparecen activos en Proxmox.
 
-El volumen LVM-Thin aparece con un uso de 0 B y un porcentaje de ocupación del 0 % en la comprobación realizada.
+El volumen `local-lvm` aparece con un uso de 0 B y un porcentaje de ocupación del 0 % en la comprobación realizada.
 
 El tamaño de los discos virtuales de las máquinas invitadas deberá ajustarse al espacio realmente disponible en `local-lvm`.
 
@@ -133,7 +138,7 @@ Las copias de seguridad importantes deberían guardarse también en otro disposi
 | CPU | Pentium G4560 con 2 núcleos y 4 hilos. Proxmox dispone de 3 vCPU virtuales. | Varias tareas exigentes pueden competir por el procesador. | Ejecutar solo las máquinas necesarias y evitar cargas pesadas simultáneas. |
 | Disco | Disco virtual de Proxmox de 62 GB. La unidad física tiene aproximadamente 465,8 GB visibles según las notas. | El almacenamiento virtual puede llenarse si crecen demasiado los discos de las máquinas. | Vigilar el espacio disponible y ajustar los discos virtuales. |
 | Copias de seguridad | El almacenamiento local es limitado y las copias comparten el almacenamiento disponible si se guardan en el mismo disco. | Un fallo de la unidad principal podría afectar también a las copias. | Guardar las copias importantes en otro dispositivo o ubicación. |
-| Red | Tarjeta Realtek Gigabit Ethernet. La interfaz del anfitrión aparece actualmente UP y Proxmox tiene conectividad mediante vmbr0. | Una configuración incorrecta puede impedir la administración y comunicación entre sistemas. | Comprobar las interfaces y mantener una configuración de red adecuada. |
+| Red | Tarjeta Realtek Gigabit Ethernet. Proxmox tiene conectividad mediante vmbr0 y dispone de un segundo puente vmbr1 para la red interna. | Una configuración incorrecta puede impedir la administración y comunicación entre sistemas. | Comprobar las interfaces y mantener una configuración de red adecuada. Se ha comprobado la comunicación entre el anfitrión y Proxmox. |
 | Virtualización anidada | Proxmox se ejecuta dentro de VirtualBox. | Puede existir pérdida de rendimiento al ejecutar máquinas virtuales dentro de otra máquina virtual. | Comprobar que la virtualización anidada está habilitada y utilizar máquinas ligeras. |
 
 ## 3. ¿Qué componentes son más críticos en mi servidor y por qué?
@@ -145,7 +150,7 @@ Se ordenan los componentes más importantes para este equipo y el servicio previ
 | 1. RAM | Mantiene en memoria Proxmox y los sistemas virtualizados. | Puede causar lentitud y uso intensivo del disco como memoria de intercambio. | Un fallo físico puede provocar inestabilidad y apagar el nodo. | El ordenador dispone de 8 GB según las notas y Proxmox tiene aproximadamente 6,3 GiB asignados. Es uno de los recursos que más habrá que vigilar. |
 | 2. Almacenamiento | Contiene Proxmox, las máquinas virtuales, sus datos y las copias locales. | Un disco lento puede alargar los arranques y las operaciones de lectura y escritura. | Si falla, se puede perder el acceso al nodo y a los datos que contiene. | El disco físico y su estado están pendientes de confirmar. Las copias en otro dispositivo son importantes. |
 | 3. CPU | Ejecuta Proxmox y las tareas de las máquinas virtuales. | Las tareas simultáneas pueden tardar más en completarse. | Un fallo del procesador impediría utilizar el servidor. | El Pentium G4560 dispone de 2 núcleos físicos y 4 hilos. Es suficiente como punto de partida para un laboratorio sencillo, pero está limitado para cargas elevadas. |
-| 4. Red | Permite la comunicación entre el nodo, el ordenador anfitrión y las máquinas virtuales. | Una conexión lenta o mal configurada puede dificultar el acceso a los servicios. | Un fallo de red puede impedir administrar el nodo de forma remota. | Se ha comprobado que el anfitrión puede comunicarse con Proxmox y acceder a su interfaz web. |
+| 4. Red | Permite la comunicación entre el nodo, el ordenador anfitrión y las máquinas virtuales. | Una conexión lenta o mal configurada puede dificultar el acceso a los servicios. | Un fallo de red puede impedir administrar el nodo de forma remota. | Se ha comprobado que el anfitrión puede comunicarse con Proxmox y acceder a su interfaz web. También se han comprobado los puentes vmbr0 y vmbr1. |
 
 **Componente que mejoraría primero y motivo para priorizarlo frente a otro:**
 
@@ -175,6 +180,11 @@ El equipo dispone de un procesador de 64 bits compatible con Intel VT-x, 8 GB de
 Se ha conseguido instalar Proxmox VE 9.2-1 dentro de VirtualBox, asignándole 3 vCPU, aproximadamente 6,3 GiB de RAM y un disco virtual de 62 GB.
 
 También se ha comprobado que el nodo arranca correctamente, dispone de conectividad de red, permite acceder a su interfaz web y tiene los almacenamientos `local` y `local-lvm` habilitados.
+
+Además, se han comprobado los dos puentes de red configurados en Proxmox:
+
+- `vmbr0`: red de gestión, con dirección IP `10.112.7.120/26`.
+- `vmbr1`: red interna, con dirección IP `192.168.56.10/24`.
 
 Por tanto, el entorno es válido para realizar las prácticas y preparar un laboratorio educativo con un servidor ASO y un cliente Linux.
 

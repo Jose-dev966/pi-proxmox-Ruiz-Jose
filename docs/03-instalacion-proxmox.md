@@ -162,17 +162,78 @@ Además, se ha comprobado desde el ordenador anfitrión que existe conectividad 
 
 ## 3. Usuarios y permisos
 
-Se ha revisado el apartado **Datacenter → Permissions → Users** de la interfaz web de Proxmox.
+Se ha revisado el apartado **Datacenter → Permissions → Users** de la interfaz web de Proxmox para comprobar los usuarios existentes.
 
-Actualmente aparece el usuario `root` con el realm `pam`.
+Inicialmente, únicamente aparecía el usuario `root@pam`, habilitado y sin fecha de caducidad. Esta cuenta mantiene los privilegios administrativos para gestionar el nodo Proxmox.
 
-La cuenta está habilitada y no tiene fecha de caducidad.
+### 3.1. Creación de un usuario de lectura
 
-Este usuario dispone de privilegios administrativos para gestionar el nodo Proxmox.
+Se ha creado un usuario adicional para consultar los recursos del entorno sin disponer de permisos de administración.
 
-No se han creado usuarios adicionales.
+- **Usuario:** `alumno-lectura@pve`
+- **Realm:** `pve`
+- **Comentario:** Usuario de lectura.
+- **Estado:** habilitado.
 
-![usuarios](../evidencias/capturas-o-salidas/04-02-usuarios.png)
+También se ha configurado su contraseña desde la interfaz web de Proxmox.
+
+![](../evidencias/capturas-o-salidas/04-21.png)
+![](../evidencias/capturas-o-salidas/04-22.png)
+![](../evidencias/capturas-o-salidas/04-24.png)
+
+### 3.2. Creación del rol personalizado
+
+Se ha creado el rol `AulaLectura`, destinado a proporcionar permisos de consulta.
+
+Se han asignado los siguientes privilegios:
+
+- `Datastore.Audit`
+- `Mapping.Audit`
+- `Pool.Audit`
+- `SDN.Audit`
+- `Sys.Audit`
+- `VM.Audit`
+- `VM.GuestAgent.Audit`
+
+Estos privilegios permiten consultar información sobre el almacenamiento, las máquinas virtuales, el sistema y otros recursos del entorno, sin conceder permisos de modificación.
+
+![](../evidencias/capturas-o-salidas/04-19.png)
+![](../evidencias/capturas-o-salidas/04-20.png)
+
+### 3.3. Asignación de permisos ACL
+
+Se ha asignado el rol `AulaLectura` al usuario `alumno-lectura@pve` mediante una ACL en la ruta `/` del Datacenter.
+
+La configuración permite que los permisos se propaguen a los recursos inferiores.
+
+Posteriormente, se ha comprobado el acceso iniciando sesión con el nuevo usuario desde la interfaz web de Proxmox, verificando que puede consultar los recursos.
+![](../evidencias/capturas-o-salidas/04-23.png)
+
+### 3.4. Configuración del Firewall
+
+Se ha revisado el estado inicial del cortafuegos mediante el comando `pve-firewall status`.
+
+Inicialmente, el servicio aparecía como `disabled/running`, por lo que estaba en ejecución, pero deshabilitado.
+
+Antes de activarlo, se comprobaron los servicios de administración:
+
+- **Puerto TCP 8006:** interfaz web de Proxmox.
+- **Puerto TCP 22:** servicio SSH.
+
+También se revisó la detección automática de la red local. Proxmox identificó la red `10.112.7.64/26`, correspondiente a la interfaz `vmbr0`.
+
+A continuación, se habilitó el Firewall en los dos niveles:
+
+- **Datacenter → Firewall → Options**
+- **Node pve-ruiz → Firewall → Options**
+
+Tras la activación, el estado del servicio pasó a ser `enabled/running`.
+
+Finalmente, se comprobó que seguía siendo posible acceder a la interfaz web mediante `https://10.112.7.120:8006`, confirmando que el acceso de administración continuaba funcionando.
+
+![](../evidencias/capturas-o-salidas/04-25.png)
+![](../evidencias/capturas-o-salidas/04-26.png)
+![](../evidencias/capturas-o-salidas/04-27.png)
 
 ## 4. Comprobación de discos
 

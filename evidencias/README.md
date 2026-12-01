@@ -163,6 +163,15 @@ Estos resultados permiten confirmar que Proxmox dispone de almacenamiento y memo
 
 ![](capturas-o-salidas/04-18.png)
 
+![](capturas-o-salidas/04-19.png)
+![](capturas-o-salidas/04-20.png)
+![](capturas-o-salidas/04-21.png)
+![](capturas-o-salidas/04-22.png)
+![](capturas-o-salidas/04-23.png)
+![](capturas-o-salidas/04-24.png)
+![](capturas-o-salidas/04-25.png)
+![](capturas-o-salidas/04-26.png)
+![](capturas-o-salidas/04-27.png)
 
 # Proyecto de infraestructura con Proxmox
 

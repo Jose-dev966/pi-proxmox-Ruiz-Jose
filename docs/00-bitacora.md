@@ -173,4 +173,78 @@ También se han identificado los almacenamientos disponibles y se ha actualizado
 
 No se han registrado incidencias nuevas que impidan acceder al nodo o a su interfaz web.
 
+## Sesión 8 - 24/11/26
+
+**Objetivos de la sesión**
+- Continuar con la configuración del entorno virtualizado.
+- Revisar los ajustes realizados en sesiones anteriores.
+- Comprobar que los servicios y la infraestructura funcionaban correctamente.
+
+**Trabajo realizado**
+
+1. Se ha continuado revisando la configuración general del nodo Proxmox.
+2. Se han comprobado diferentes parámetros de configuración para verificar que los ajustes realizados anteriormente eran correctos.
+3. Se ha revisado el funcionamiento general del entorno virtualizado.
+4. Se han realizado comprobaciones para detectar posibles errores y asegurar que la infraestructura estuviera preparada para continuar con el proyecto.
+
+**Problemas encontrados**
+Durante la sesión no se han documentado incidencias importantes. Se ha continuado revisando la configuración para evitar posibles problemas en las siguientes fases.
+
+**Estado al finalizar la sesión**
+Se ha continuado avanzando en la preparación del entorno Proxmox, revisando su configuración y comprobando el funcionamiento general de la infraestructura.
+
+**Próximos pasos**
+- Continuar con la configuración de red.
+- Verificar la conectividad entre el anfitrión y Proxmox.
+- Revisar los recursos disponibles.
+- Preparar el despliegue de las máquinas virtuales del laboratorio.
+
+## Sesión 9 - 1/12/26
+
+**Objetivos de la sesión**
+- Comprobar el funcionamiento de los bridges de red `vmbr0` y `vmbr1`.
+- Verificar la conectividad entre el ordenador anfitrión y Proxmox.
+- Revisar la configuración de red y la tabla de rutas.
+- Comprobar los recursos de almacenamiento y memoria disponibles.
+- Actualizar las evidencias del proyecto.
+
+**Trabajo realizado**
+
+- Se ha aplicado la configuración de red mediante `ifreload -a`, comprobando que los bridges `vmbr0` y `vmbr1` se encuentran activos.
+
+- Se han revisado las direcciones IP y la tabla de rutas mediante los comandos `ip -br addr` e `ip route`.
+
+- Se ha comprobado que las interfaces `nic0` y `nic1` están correctamente asociadas a sus respectivos bridges y en estado `forwarding`, mediante `bridge link`.
+
+- Se ha verificado la conectividad entre el ordenador anfitrión y Proxmox a través de la red Host-Only `192.168.56.0/24`:
+   - Desde el anfitrión hacia Proxmox (`192.168.56.10`).
+   - Desde Proxmox hacia el anfitrión (`192.168.56.1`).
+   - Ambas pruebas finalizaron con un 0 % de pérdida de paquetes.
+
+- Se ha comprobado el almacenamiento mediante `pvesm status`, verificando que `local` y `local-lvm` están activos y disponen de espacio libre.
+
+- Se ha revisado la memoria disponible mediante `free -h`, obteniendo aproximadamente 4,9 GiB disponibles de los 6,3 GiB asignados a Proxmox.
+
+- Se han revisado las máquinas virtuales existentes mediante `qm list`. Actualmente aparece una máquina Ubuntu (VMID 100), detenida, con 2 GB de RAM y un disco de 32 GB.
+
+- Se ha comprobado que Proxmox dispone de 3 procesadores virtuales mediante `nproc`.
+
+- Se han actualizado las evidencias de la instalación y configuración del nodo, incorporando las nuevas comprobaciones de red y recursos.
+
+**Problemas encontrados**
+- Se ha detectado un aviso de obsolescencia relacionado con la opción `hash_elasticity` al aplicar la configuración de red. No ha impedido que los bridges funcionen correctamente.
+- Todavía está pendiente determinar la configuración definitiva de las máquinas virtuales `srv-aso` y `cli-linux`.
+
+**Estado al finalizar la sesión**
+La configuración de red del nodo Proxmox está aplicada y verificada. Se ha confirmado la comunicación bidireccional entre el anfitrión y Proxmox mediante la red Host-Only.
+
+Los almacenamientos `local` y `local-lvm` están activos y se dispone de memoria y espacio suficientes para continuar planificando el despliegue del laboratorio.
+
+**Próximos pasos**
+- Revisar la configuración de la máquina Ubuntu existente.
+- Determinar si puede aprovecharse para el servidor `srv-aso`.
+- Desplegar y configurar la máquina cliente `cli-linux`.
+- Comprobar la comunicación entre las máquinas virtuales a través de `vmbr1`.
+- Continuar completando la documentación y las evidencias del proyecto.
+
 [Volver al índice](../README.md)
